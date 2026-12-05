@@ -33,15 +33,44 @@
 - 🎨 **Profile & outfit image** — Free Fire profile and outfit image in a single request.
 - 💎 **Automatic code redemption** — top up diamonds / UC / coins by ID + code.
 - 🧾 **Proof of top-up** — a proof image for each successful operation, plus full history.
+- ⚡ **Fast** — a redemption completes in about **6–10 seconds**.
 - 🕒 **Runs 24/7** — no manual work.
 - 🔌 **Developer API** — documented JSON `POST` endpoints.
 
 ## Supported games
 
-| | | |
-|:-:|:-:|:-:|
-| <img src="assets/freefire-card.webp" width="160"><br>**Free Fire** | <img src="assets/pubg-card.webp" width="160"><br>**PUBG Mobile** | <img src="assets/codm-card.webp" width="160"><br>**Call of Duty Mobile** |
-| <img src="assets/deltaforce-card.webp" width="160"><br>**Delta Force** | <img src="assets/honorofkings-card.webp" width="160"><br>**Honor of Kings** | <img src="assets/gangstar-card.webp" width="160"><br>**Gangstar Mirage City** |
+> ⚡ **Redemption takes about 6–10 seconds** from sending the code to the top-up landing in the account.
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/freefire-card.webp" width="210" alt="Free Fire"><br>
+      <b>Free Fire</b><br>💎 Diamonds<br><sub>🔎 Lookup · ⚡ Redeem · 🧾 Proof · 👕 Outfit</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/pubg-card.webp" width="210" alt="PUBG Mobile"><br>
+      <b>PUBG Mobile</b><br>🪙 UC<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/codm-card.webp" width="210" alt="Call of Duty Mobile"><br>
+      <b>Call of Duty Mobile</b><br>🎯 Available on the platform<br><sub>See ff-api.com for details</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/deltaforce-card.webp" width="210" alt="Delta Force"><br>
+      <b>Delta Force</b><br>🪙 Delta Coins<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    </td>
+    <td align="center">
+      <img src="assets/honorofkings-card.webp" width="210" alt="Honor of Kings"><br>
+      <b>Honor of Kings</b><br>👑 Tokens<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    </td>
+    <td align="center">
+      <img src="assets/gangstar-card.webp" width="210" alt="Gangstar Mirage City"><br>
+      <b>Gangstar Mirage City</b><br>💗 Pink Diamonds<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    </td>
+  </tr>
+</table>
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
@@ -229,6 +258,9 @@ Send a `POST` to `/api/freefire/get` with the player's `uid`, or use the lookup 
 
 **How do I top up PUBG Mobile UC with a redeem code API?**
 `POST /api/pubg/redeem` with `uid`, the 18-character `code` and a 64-hex `client_request_id`.
+
+**How long does a redemption take?**
+About 6–10 seconds. If the response is HTTP 202 the request is still open — poll `/redeem/status`.
 
 **Can I use it for my store or bot?**
 Yes — the API is designed for stores, resellers, Telegram/Discord bots and automated top-up systems.

@@ -35,6 +35,7 @@
 - 🎨 **البروفايل وصورة الملابس** — ملف لاعب فري فاير وصورة ملابسه في طلب واحد.
 - 💎 **استبدال الأكواد تلقائياً** — شحن الجواهر / UC / العملات بالـ ID والكود.
 - 🧾 **إثبات الشحن** — صورة إثبات لكل عملية ناجحة مع سجل كامل.
+- ⚡ **سريع** — الاستبدال يكتمل خلال **6 إلى 10 ثوانٍ** تقريباً.
 - 🕒 **يعمل 24/7** — بدون تدخل يدوي.
 - 🔌 **API للمطورين** — نقاط POST موثقة بصيغة JSON.
 
@@ -42,10 +43,38 @@
 
 <div dir="ltr" align="center">
 
-| | | |
-|:-:|:-:|:-:|
-| <img src="assets/freefire-card.webp" width="160"><br>**Free Fire** | <img src="assets/pubg-card.webp" width="160"><br>**PUBG Mobile** | <img src="assets/codm-card.webp" width="160"><br>**Call of Duty Mobile** |
-| <img src="assets/deltaforce-card.webp" width="160"><br>**Delta Force** | <img src="assets/honorofkings-card.webp" width="160"><br>**Honor of Kings** | <img src="assets/gangstar-card.webp" width="160"><br>**Gangstar Mirage City** |
+<blockquote dir="rtl">⚡ <b>الاستبدال يتم خلال 6 إلى 10 ثوانٍ تقريباً</b> من إرسال الكود حتى وصول الشحن إلى الحساب.</blockquote>
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/freefire-card.webp" width="210" alt="Free Fire"><br>
+      <b>Free Fire</b><br>💎 جواهر<br><sub>🔎 استعلام · ⚡ استبدال · 🧾 إثبات · 👕 ملابس</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/pubg-card.webp" width="210" alt="PUBG Mobile"><br>
+      <b>PUBG Mobile</b><br>🪙 شدات UC<br><sub>🔎 استعلام · ⚡ استبدال</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/codm-card.webp" width="210" alt="Call of Duty Mobile"><br>
+      <b>Call of Duty Mobile</b><br>🎯 متاحة على المنصة<br><sub>التفاصيل على ff-api.com</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/deltaforce-card.webp" width="210" alt="Delta Force"><br>
+      <b>Delta Force</b><br>🪙 Delta Coins<br><sub>🔎 استعلام · ⚡ استبدال</sub>
+    </td>
+    <td align="center">
+      <img src="assets/honorofkings-card.webp" width="210" alt="Honor of Kings"><br>
+      <b>Honor of Kings</b><br>👑 Tokens<br><sub>🔎 استعلام · ⚡ استبدال</sub>
+    </td>
+    <td align="center">
+      <img src="assets/gangstar-card.webp" width="210" alt="Gangstar Mirage City"><br>
+      <b>Gangstar Mirage City</b><br>💗 Pink Diamonds<br><sub>🔎 استعلام · ⚡ استبدال</sub>
+    </td>
+  </tr>
+</table>
 
 </div>
 
@@ -243,6 +272,9 @@ if (res.status === 202 || data.final === false) {
 
 **كيف أشحن شدات ببجي UC بكود استبدال؟**
 أرسل `POST /api/pubg/redeem` مع `uid` والكود (18 خانة) و`client_request_id` من 64 خانة سداسية عشرية.
+
+**كم يستغرق الاستبدال؟**
+حوالي 6 إلى 10 ثوانٍ. وإذا جاء الرد HTTP 202 فالطلب ما زال مفتوحاً، تابع `/redeem/status`.
 
 **هل أستطيع استخدامها لمتجري أو بوتي؟**
 نعم، الـ API مصمم للمتاجر والموزعين وبوتات تيليجرام وديسكورد وأنظمة الشحن التلقائي.

@@ -28,10 +28,10 @@
     <!-- headline -->
     <g font-family="'Segoe UI', 'Google Sans', Arial, sans-serif" font-weight="800" fill="#0f172a">
       <text x="56" y="158" font-size="44">Check the account,</text>
-      <text x="56" y="210" font-size="44">redeem the code in <tspan fill="#3261ed">seconds</tspan></text>
+      <text x="56" y="210" font-size="44">redeem in <tspan fill="#3261ed">6–10 seconds</tspan></text>
     </g>
     
-    <text x="56" y="256" font-size="24" fill="#64748b" direction="ltr" font-family="'Segoe UI', Tahoma, Arial, sans-serif">افحص الحساب واشحن الكود خلال ثوانٍ</text>
+    <text x="56" y="256" font-size="24" fill="#64748b" direction="ltr" font-family="'Segoe UI', Tahoma, Arial, sans-serif">افحص الحساب واشحن الكود خلال 6 إلى 10 ثوانٍ</text>
 
     <!-- game chips -->
     <g font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" fill="#334155">
