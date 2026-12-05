@@ -52,30 +52,30 @@
 <table align="center">
   <tr>
     <td align="center" width="33%">
-      <img src="assets/freefire-card.webp" width="210" alt="Free Fire"><br>
-      <b>Free Fire</b><br>💎 Diamonds<br><sub>🔎 Lookup · ⚡ Redeem · 🧾 Proof · 👕 Outfit</sub>
+      <img src="assets/games/freefire.webp" width="260" alt="Free Fire"><br>
+      <b>Free Fire</b>
     </td>
     <td align="center" width="33%">
-      <img src="assets/pubg-card.webp" width="210" alt="PUBG Mobile"><br>
-      <b>PUBG Mobile</b><br>🪙 UC<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+      <img src="assets/games/pubg.webp" width="260" alt="PUBG Mobile"><br>
+      <b>PUBG Mobile</b>
     </td>
     <td align="center" width="33%">
-      <img src="assets/codm-card.webp" width="210" alt="Call of Duty Mobile"><br>
-      <b>Call of Duty Mobile</b><br>🎯 Available on the platform<br><sub>See ff-api.com for details</sub>
+      <img src="assets/games/codm.webp" width="260" alt="Call of Duty Mobile"><br>
+      <b>Call of Duty Mobile</b>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <img src="assets/deltaforce-card.webp" width="210" alt="Delta Force"><br>
-      <b>Delta Force</b><br>🪙 Delta Coins<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    <td align="center" width="33%">
+      <img src="assets/games/deltaforce.webp" width="260" alt="Delta Force"><br>
+      <b>Delta Force</b>
     </td>
-    <td align="center">
-      <img src="assets/honorofkings-card.webp" width="210" alt="Honor of Kings"><br>
-      <b>Honor of Kings</b><br>👑 Tokens<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    <td align="center" width="33%">
+      <img src="assets/games/honorofkings.webp" width="260" alt="Honor of Kings"><br>
+      <b>Honor of Kings</b>
     </td>
-    <td align="center">
-      <img src="assets/gangstar-card.webp" width="210" alt="Gangstar Mirage City"><br>
-      <b>Gangstar Mirage City</b><br>💗 Pink Diamonds<br><sub>🔎 Lookup · ⚡ Redeem</sub>
+    <td align="center" width="33%">
+      <img src="assets/games/gangstar.webp" width="260" alt="Gangstar Mirage City"><br>
+      <b>Gangstar Mirage City</b>
     </td>
   </tr>
 </table>
