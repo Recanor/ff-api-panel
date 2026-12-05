@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/FF.png" width="110" alt="FF API PANEL">
+<img src="assets/banner.svg" width="100%" alt="FF API PANEL — Free Fire and PUBG Mobile API">
 
 # FF API PANEL — Free Fire API & PUBG Mobile Redeem API
 
@@ -12,13 +12,16 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Games](https://img.shields.io/badge/games-Free%20Fire%20%7C%20PUBG%20%7C%20more-green?style=flat-square)](#supported-games)
 [![API](https://img.shields.io/badge/API-REST%20%2F%20JSON-8b5cf6?style=flat-square)](#api-integration)
-[![Examples](https://img.shields.io/badge/examples-Python%20%7C%20Node%20%7C%20PHP%20%7C%20Telegram-orange?style=flat-square)](examples/)
+[![Examples](https://img.shields.io/badge/examples-Python%20%7C%20Node%20%7C%20PHP%20%7C%20Telegram%20%7C%20Discord-orange?style=flat-square)](examples/)
+[![Stars](https://img.shields.io/github/stars/su9xv/ff-api-panel?style=flat-square&logo=github&color=ffb21f)](https://github.com/su9xv/ff-api-panel/stargazers)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-6ba539?style=flat-square&logo=openapiinitiative&logoColor=white)](openapi.yaml)
+[![Postman](https://img.shields.io/badge/Postman-collection-ff6c37?style=flat-square&logo=postman&logoColor=white)](postman_collection.json)
 
 <img src="assets/og-image.jpg" width="720" alt="FF API PANEL preview">
 
 </div>
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
 ## What is it?
 
@@ -40,6 +43,8 @@
 | <img src="assets/freefire-card.webp" width="160"><br>**Free Fire** | <img src="assets/pubg-card.webp" width="160"><br>**PUBG Mobile** | <img src="assets/codm-card.webp" width="160"><br>**Call of Duty Mobile** |
 | <img src="assets/deltaforce-card.webp" width="160"><br>**Delta Force** | <img src="assets/honorofkings-card.webp" width="160"><br>**Honor of Kings** | <img src="assets/gangstar-card.webp" width="160"><br>**Gangstar Mirage City** |
 
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
 ## Plans & pricing
 
 | Plan | Price | Daily lookups | Daily redeems | API keys | Best for |
@@ -52,6 +57,8 @@
 **PayAsYouGo notes:** it is charged after your daily plan limit is used, works alongside any plan (or with no subscription), and you are not charged if a request fails on the server side.
 
 > Prices and limits are taken from ff-api.com at the time of writing and may change — check the site for current details.
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
 ## API integration
 
@@ -148,12 +155,58 @@ if (res.status === 202 || data.final === false) {
 
 > 🔒 Keep your API key secret — never ship it in front-end code.
 
+## Endpoints reference
+
+All endpoints are `POST` with a JSON body unless noted. Send `X-API-Key` on every request.
+
+### Free Fire
+
+| Endpoint | Body | Returns |
+|---|---|---|
+| `/api/freefire/get` | `uid`, optional `outfit: true` | Player data (with the outfit image in the same request if `outfit` is set) |
+| `/api/freefire/profile` | `uid` | Profile + outfit image together (`AccountInfo`, `outfit_image.base64`) |
+| `/api/freefire/region` | `uid` | Player region |
+| `/api/freefire/outfit` | `uid` | Outfit image |
+| `/api/freefire/asset` | `id` | Item icon |
+| `/api/freefire/redeem` | `uid`, `code` (16 chars) | `success`, `state`, `request_id`, `reference`, `diamonds_total` |
+| `/api/freefire/redeem/status` | `request_id` | Current state of a redeem request |
+| `/api/freefire/redeem/ready` | `{}` | `{ "success": true, "ready": true }` |
+| `/api/freefire/proof` | `reference` or `request_id`, optional `format` (`webp` default, `svg`, `json`, `png`) | Proof-of-top-up image |
+
+### PUBG Mobile · Delta Force · Honor of Kings · Gangstar Mirage City
+
+Replace `{game}` with `pubg`, `deltaforce`, `honorofkings` or `gangstar`.
+
+| Endpoint | Body | Returns |
+|---|---|---|
+| `/api/{game}/get` | `uid` (Gangstar: optional `server` — `MENA`, `SouthEastAsia`, `SouthAsia`, `EastEurope`, `SouthAmerica`, `NorthAmerica`) | `{ "success": true, "nickname": "...", "verified": true }` |
+| `/api/{game}/redeem` | `uid`, `code` (18 chars, case-sensitive), `client_request_id` (64 hex) | `success`, `state`, `request_id`, `reference`, `amount`, `unit` |
+| `/api/{game}/redeem/status` | `request_id` or `client_request_id` | Current state |
+| `/api/{game}/redeem/ready` | `{}` | `{ "success": true, "ready": true }` |
+
+Units: PUBG → UC · Delta Force → Delta Coins · Honor of Kings → Tokens · Gangstar → Pink Diamonds.
+
+### Service
+
+| Endpoint | Method | Returns |
+|---|---|---|
+| `/health` | `GET` | `{ "status": "ok" }` |
+
+### Redeem failure codes
+
+`REDEEM_INVALID_CODE` · `REDEEM_USED_CODE` · `REDEEM_EXPIRED_CODE` · `REDEEM_BLOCKED_CODE` · `REDEEM_INACTIVE_CODE` · `REDEEM_INVALID_PLAYER` (all HTTP 422) · `INTERNAL_ERROR` (HTTP 500).
+
+> Machine-readable spec: [`openapi.yaml`](openapi.yaml) · Postman: [`postman_collection.json`](postman_collection.json)
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
 ## Examples
 
 Ready-to-use code in [`examples/`](examples/):
 
 | | |
 |---|---|
+| 💬 [Discord bot](examples/discord-bot/bot.py) | slash commands `/id` and `/redeem`, restricted to allowed users |
 | 🐍 [Python client](examples/python/ff_api.py) | standard library only |
 | 🟢 [Node.js client](examples/node/ffapi.mjs) | Node 18+, no dependencies |
 | 🐘 [PHP client](examples/php/ffapi.php) | PHP 7.4+ with curl |

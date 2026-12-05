@@ -1,0 +1,287 @@
+openapi: 3.0.3
+info:
+  title: FF API PANEL
+  version: "1.0"
+  description: |
+    Unofficial OpenAPI description of the public FF API PANEL API, written from
+    the public documentation at https://ff-api.com. It has not been validated
+    against a live key — the official docs are the source of truth.
+servers:
+  - url: https://ff-api.com
+security:
+  - ApiKey: []
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    Game:
+      name: game
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [pubg, deltaforce, honorofkings, gangstar]
+  schemas:
+    Uid:
+      type: object
+      required: [uid]
+      properties:
+        uid: { type: string, example: "1234567" }
+    RequestId:
+      type: object
+      properties:
+        request_id: { type: string }
+        client_request_id: { type: string, description: 64 hex characters }
+    Redeem:
+      type: object
+      properties:
+        success: { type: boolean }
+        state: { type: string, example: complete }
+        final: { type: boolean }
+        request_id: { type: string }
+        reference: { type: string }
+        diamonds_total: { type: integer, description: Free Fire only }
+        amount: { type: integer, description: Other games }
+        unit: { type: string, description: UC / Delta Coins / Tokens / Pink Diamonds }
+    Ready:
+      type: object
+      properties:
+        success: { type: boolean }
+        ready: { type: boolean }
+    Lookup:
+      type: object
+      properties:
+        success: { type: boolean }
+        game: { type: string }
+        uid: { type: string }
+        nickname: { type: string }
+        verified: { type: boolean }
+    Error:
+      type: object
+      properties:
+        success: { type: boolean }
+        error: { type: string, example: REDEEM_INVALID_CODE }
+  responses:
+    Json:
+      description: JSON response
+      content:
+        application/json:
+          schema: { type: object }
+    RedeemOk:
+      description: Redeem result. HTTP 202 / final=false means still pending — poll /status, never resend the code.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Redeem" }
+    Failure:
+      description: "400 invalid data, 401 invalid auth, 403 forbidden, 404 not found, 409 conflict, 422 rejected (REDEEM_* codes), 429 rate limit, 5xx server error"
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+paths:
+  /health:
+    get:
+      summary: Service health
+      security: []
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+  /api/freefire/get:
+    post:
+      summary: Free Fire player data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/Uid"
+                - type: object
+                  properties:
+                    outfit: { type: boolean, description: Include the outfit image in the same request }
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/profile:
+    post:
+      summary: Free Fire profile and outfit image together
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Uid" }
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/region:
+    post:
+      summary: Free Fire player region
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Uid" }
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/outfit:
+    post:
+      summary: Free Fire outfit image
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Uid" }
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/asset:
+    post:
+      summary: Free Fire item icon
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, example: "902000003" }
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/redeem:
+    post:
+      summary: Redeem a Free Fire code (16 characters)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [uid, code]
+              properties:
+                uid: { type: string, example: "1234567" }
+                code: { type: string, example: YOUR16CHARCARDPIN }
+      responses:
+        "200": { $ref: "#/components/responses/RedeemOk" }
+        "202": { $ref: "#/components/responses/RedeemOk" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/redeem/status:
+    post:
+      summary: Status of a Free Fire redeem request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request_id]
+              properties:
+                request_id: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/RedeemOk" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/freefire/redeem/ready:
+    post:
+      summary: Is Free Fire redemption ready?
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        "200":
+          description: Ready flag
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ready" }
+  /api/freefire/proof:
+    post:
+      summary: Proof-of-top-up image
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reference: { type: string }
+                request_id: { type: string, description: Alternative to reference }
+                format: { type: string, enum: [webp, svg, json, png], default: webp }
+      responses:
+        "200": { $ref: "#/components/responses/Json" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/{game}/get:
+    post:
+      summary: Player lookup (PUBG, Delta Force, Honor of Kings, Gangstar)
+      parameters:
+        - { $ref: "#/components/parameters/Game" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/Uid"
+                - type: object
+                  properties:
+                    server:
+                      type: string
+                      description: Gangstar only
+                      enum: [MENA, SouthEastAsia, SouthAsia, EastEurope, SouthAmerica, NorthAmerica]
+      responses:
+        "200":
+          description: Lookup result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Lookup" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/{game}/redeem:
+    post:
+      summary: Redeem a code (18 characters, case-sensitive)
+      parameters:
+        - { $ref: "#/components/parameters/Game" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [uid, code, client_request_id]
+              properties:
+                uid: { type: string, example: "51434389648" }
+                code: { type: string, example: YOUR18CHARCODEHERE }
+                client_request_id: { type: string, description: Random 64 hex characters }
+      responses:
+        "200": { $ref: "#/components/responses/RedeemOk" }
+        "202": { $ref: "#/components/responses/RedeemOk" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/{game}/redeem/status:
+    post:
+      summary: Status of a redeem request
+      parameters:
+        - { $ref: "#/components/parameters/Game" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RequestId" }
+      responses:
+        "200": { $ref: "#/components/responses/RedeemOk" }
+        default: { $ref: "#/components/responses/Failure" }
+  /api/{game}/redeem/ready:
+    post:
+      summary: Is redemption ready?
+      parameters:
+        - { $ref: "#/components/parameters/Game" }
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        "200":
+          description: Ready flag
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ready" }

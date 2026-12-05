@@ -10,6 +10,7 @@ Ready-to-use clients for the [FF API PANEL](https://ff-api.com/) API. All read y
 | [`php/`](php/ffapi.php) | Client + CLI, PHP 7.4+ with curl |
 | [`curl/`](curl/examples.sh) | Plain curl commands |
 | [`telegram-bot/`](telegram-bot/bot.py) | Telegram bot: `/id` lookup and `/redeem` |
+| [`discord-bot/`](discord-bot/bot.py) | Discord bot: slash commands `/id` and `/redeem` |
 
 ```bash
 export FF_API_KEY=your_key

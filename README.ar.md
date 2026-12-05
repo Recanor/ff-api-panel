@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/FF.png" width="110" alt="FF API PANEL">
+<img src="assets/banner.svg" width="100%" alt="FF API PANEL — API فري فاير وببجي">
 
 # FF API PANEL — API فري فاير وببجي: استعلام وشحن واستبدال أكواد
 
@@ -12,7 +12,10 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Games](https://img.shields.io/badge/games-Free%20Fire%20%7C%20PUBG%20%7C%20more-green?style=flat-square)](#الألعاب-المدعومة)
 [![API](https://img.shields.io/badge/API-REST%20%2F%20JSON-8b5cf6?style=flat-square)](#طريقة-الربط-عبر-api)
-[![Examples](https://img.shields.io/badge/examples-Python%20%7C%20Node%20%7C%20PHP%20%7C%20Telegram-orange?style=flat-square)](examples/)
+[![Examples](https://img.shields.io/badge/examples-Python%20%7C%20Node%20%7C%20PHP%20%7C%20Telegram%20%7C%20Discord-orange?style=flat-square)](examples/)
+[![Stars](https://img.shields.io/github/stars/su9xv/ff-api-panel?style=flat-square&logo=github&color=ffb21f)](https://github.com/su9xv/ff-api-panel/stargazers)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-6ba539?style=flat-square&logo=openapiinitiative&logoColor=white)](openapi.yaml)
+[![Postman](https://img.shields.io/badge/Postman-collection-ff6c37?style=flat-square&logo=postman&logoColor=white)](postman_collection.json)
 
 <img src="assets/og-image.jpg" width="720" alt="FF API PANEL">
 
@@ -20,7 +23,7 @@
 
 <div dir="rtl">
 
----
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
 ## ما هي المنصة؟
 
@@ -46,6 +49,8 @@
 
 </div>
 
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
 ## الباقات والأسعار
 
 | الباقة | السعر | استعلامات يومية | استبدالات يومية | مفاتيح API | مناسبة لـ |
@@ -58,6 +63,8 @@
 **ملاحظات PayAsYouGo:** يُخصم بعد استهلاك حد باقتك اليومي، ويعمل بجانب أي باقة أو بدون اشتراك، ولا يُخصم منك شيء إذا فشل الطلب من جهة الخادم.
 
 > الأسعار والحدود مأخوذة من ff-api.com وقت الكتابة وقد تتغير — راجع الموقع للتفاصيل الحالية.
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
 ## طريقة الربط عبر API
 
@@ -162,12 +169,58 @@ if (res.status === 202 || data.final === false) {
 
 > 🔒 احتفظ بمفتاح API سرياً ولا تضعه أبداً في كود الواجهة الأمامية.
 
+## مرجع نقاط الاتصال
+
+كل النقاط `POST` بجسم JSON ما لم يُذكر غير ذلك، وأرسل `X-API-Key` مع كل طلب.
+
+### Free Fire
+
+| النقطة | الجسم | الناتج |
+|---|---|---|
+| `/api/freefire/get` | `uid`، واختيارياً `outfit: true` | بيانات اللاعب (مع صورة الملابس في نفس الطلب عند `outfit`) |
+| `/api/freefire/profile` | `uid` | الملف وصورة الملابس معاً (`AccountInfo` و`outfit_image.base64`) |
+| `/api/freefire/region` | `uid` | منطقة اللاعب |
+| `/api/freefire/outfit` | `uid` | صورة الملابس |
+| `/api/freefire/asset` | `id` | أيقونة عنصر |
+| `/api/freefire/redeem` | `uid`، `code` (16 خانة) | `success` و`state` و`request_id` و`reference` و`diamonds_total` |
+| `/api/freefire/redeem/status` | `request_id` | حالة طلب الاستبدال |
+| `/api/freefire/redeem/ready` | `{}` | `{ "success": true, "ready": true }` |
+| `/api/freefire/proof` | `reference` أو `request_id`، واختيارياً `format` (`webp` الافتراضي أو `svg` أو `json` أو `png`) | صورة إثبات الشحن |
+
+### ببجي · Delta Force · Honor of Kings · Gangstar Mirage City
+
+استبدل `{game}` بـ `pubg` أو `deltaforce` أو `honorofkings` أو `gangstar`.
+
+| النقطة | الجسم | الناتج |
+|---|---|---|
+| `/api/{game}/get` | `uid` (لـ Gangstar اختيارياً `server`: ‏`MENA` أو `SouthEastAsia` أو `SouthAsia` أو `EastEurope` أو `SouthAmerica` أو `NorthAmerica`) | `{ "success": true, "nickname": "...", "verified": true }` |
+| `/api/{game}/redeem` | `uid`، `code` (18 خانة، حساس لحالة الأحرف)، `client_request_id` (64 خانة سداسية عشرية) | `success` و`state` و`request_id` و`reference` و`amount` و`unit` |
+| `/api/{game}/redeem/status` | `request_id` أو `client_request_id` | الحالة الحالية |
+| `/api/{game}/redeem/ready` | `{}` | `{ "success": true, "ready": true }` |
+
+الوحدات: ببجي ← UC · Delta Force ← Delta Coins · Honor of Kings ← Tokens · Gangstar ← Pink Diamonds.
+
+### الخدمة
+
+| النقطة | الطريقة | الناتج |
+|---|---|---|
+| `/health` | `GET` | `{ "status": "ok" }` |
+
+### رموز فشل الاستبدال
+
+`REDEEM_INVALID_CODE` · `REDEEM_USED_CODE` · `REDEEM_EXPIRED_CODE` · `REDEEM_BLOCKED_CODE` · `REDEEM_INACTIVE_CODE` · `REDEEM_INVALID_PLAYER` (كلها HTTP 422) · `INTERNAL_ERROR` (HTTP 500).
+
+> مواصفات قابلة للقراءة آلياً: [`openapi.yaml`](openapi.yaml) · مجموعة Postman: [`postman_collection.json`](postman_collection.json)
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
 ## أمثلة جاهزة
 
 كود جاهز في مجلد [`examples/`](examples/):
 
 | | |
 |---|---|
+| 💬 [بوت ديسكورد](examples/discord-bot/bot.py) | أوامر سلاش `/id` و`/redeem`، ومقيّد بمستخدمين مسموحين |
 | 🐍 [عميل Python](examples/python/ff_api.py) | بدون مكتبات خارجية |
 | 🟢 [عميل Node.js](examples/node/ffapi.mjs) | Node 18+ بدون اعتماديات |
 | 🐘 [عميل PHP](examples/php/ffapi.php) | PHP 7.4+ مع curl |
