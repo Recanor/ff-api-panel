@@ -13,7 +13,7 @@
 [![Games](https://img.shields.io/badge/games-Free%20Fire%20%7C%20PUBG%20%7C%20more-green?style=flat-square)](#supported-games)
 [![API](https://img.shields.io/badge/API-REST%20%2F%20JSON-8b5cf6?style=flat-square)](#api-integration)
 [![Examples](https://img.shields.io/badge/examples-Python%20%7C%20Node%20%7C%20PHP%20%7C%20Telegram%20%7C%20Discord-3261ed?style=flat-square)](examples/)
-[![Stars](https://img.shields.io/github/stars/su9xv/ff-api-panel?style=flat-square&logo=github&color=3261ed)](https://github.com/su9xv/ff-api-panel/stargazers)
+[![Stars](https://img.shields.io/github/stars/Recanor/ff-api-panel?style=flat-square&logo=github&color=3261ed)](https://github.com/Recanor/ff-api-panel/stargazers)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-059669?style=flat-square&logo=openapiinitiative&logoColor=white)](openapi.yaml)
 [![Postman](https://img.shields.io/badge/Postman-collection-ff6c37?style=flat-square&logo=postman&logoColor=white)](postman_collection.json)
 
