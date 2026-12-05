@@ -302,3 +302,5 @@ Questions, custom integrations or support:
 </div>
 
 > This repository is a promotional overview. The examples use placeholder values; the official documentation on [ff-api.com](https://ff-api.com/) is the source of truth.
+
+<img src="assets/footer.svg" width="100%" alt="Thanks for stopping by">

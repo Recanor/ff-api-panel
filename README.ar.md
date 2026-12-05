@@ -317,4 +317,6 @@ API فري فاير · فحص ايدي فري فاير · استعلام حسا�
 
 > هذا المستودع تعريفي وترويجي. الأمثلة بقيم تجريبية، والتوثيق الرسمي على [ff-api.com](https://ff-api.com/) هو المرجع.
 
+<img src="assets/footer.svg" width="100%" alt="Thanks for stopping by">
+
 </div>
