@@ -17,7 +17,7 @@
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-059669?style=flat-square&logo=openapiinitiative&logoColor=white)](openapi.yaml)
 [![Postman](https://img.shields.io/badge/Postman-collection-ff6c37?style=flat-square&logo=postman&logoColor=white)](postman_collection.json)
 
-<img src="assets/og-image.jpg" width="720" alt="FF API PANEL preview">
+<img src="assets/shots/home.png" width="800" alt="FF API PANEL — home page">
 
 </div>
 
@@ -36,6 +36,14 @@
 - ⚡ **Fast** — a redemption completes in about **6–10 seconds**.
 - 🕒 **Runs 24/7** — no manual work.
 - 🔌 **Developer API** — documented JSON `POST` endpoints.
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/shots/pricing.png" width="49%" alt="Plans and pricing">
+  <img src="assets/shots/api.png" width="49%" alt="API documentation">
+</p>
+<p align="center"><sub>Plans & pricing · API documentation page — live at <a href="https://ff-api.com/">ff-api.com</a></sub></p>
 
 ## Supported games
 
@@ -84,6 +92,8 @@
 | 🧑‍💻 **DEVELOPER** | $25 / month | 10,000 | 2,000 | 10 | Very high request volume, top server priority |
 
 **PayAsYouGo notes:** it is charged after your daily plan limit is used, works alongside any plan (or with no subscription), and you are not charged if a request fails on the server side.
+
+Subscriptions are paid via **Binance Pay**, and plans are offered monthly or yearly (the yearly option saves more).
 
 > Prices and limits are taken from ff-api.com at the time of writing and may change — check the site for current details.
 

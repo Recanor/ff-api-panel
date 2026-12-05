@@ -17,7 +17,7 @@
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-059669?style=flat-square&logo=openapiinitiative&logoColor=white)](openapi.yaml)
 [![Postman](https://img.shields.io/badge/Postman-collection-ff6c37?style=flat-square&logo=postman&logoColor=white)](postman_collection.json)
 
-<img src="assets/og-image.jpg" width="720" alt="FF API PANEL">
+<img src="assets/shots/home.png" width="800" alt="FF API PANEL — الصفحة الرئيسية">
 
 </div>
 
@@ -38,6 +38,14 @@
 - ⚡ **سريع** — الاستبدال يكتمل خلال **6 إلى 10 ثوانٍ** تقريباً.
 - 🕒 **يعمل 24/7** — بدون تدخل يدوي.
 - 🔌 **API للمطورين** — نقاط POST موثقة بصيغة JSON.
+
+## لقطات من الموقع
+
+<p align="center">
+  <img src="assets/shots/pricing.png" width="49%" alt="الباقات والأسعار">
+  <img src="assets/shots/api.png" width="49%" alt="توثيق الـ API">
+</p>
+<p align="center"><sub>الباقات والأسعار · صفحة توثيق الـ API — مباشرة على <a href="https://ff-api.com/">ff-api.com</a></sub></p>
 
 ## الألعاب المدعومة
 
@@ -90,6 +98,8 @@
 | 🧑‍💻 **DEVELOPER** | 25$ / شهرياً | 10,000 | 2,000 | 10 | المشاريع كثيرة الطلبات، وأعلى أولوية معالجة |
 
 **ملاحظات PayAsYouGo:** يُخصم بعد استهلاك حد باقتك اليومي، ويعمل بجانب أي باقة أو بدون اشتراك، ولا يُخصم منك شيء إذا فشل الطلب من جهة الخادم.
+
+الاشتراكات تُدفع عبر **Binance Pay**، والباقات متاحة شهرياً أو سنوياً (والسنوي أوفر).
 
 > الأسعار والحدود مأخوذة من ff-api.com وقت الكتابة وقد تتغير — راجع الموقع للتفاصيل الحالية.
 
