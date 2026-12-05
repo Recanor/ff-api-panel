@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" role="presentation">
   <defs>
     <linearGradient id="g" x1="0" x2="1">
-      <stop offset="0" stop-color="#ff5a1f" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#ffb21f"/>
-      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+      <stop offset="0" stop-color="#3261ed" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#3261ed"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="100" y="11" width="1000" height="2" rx="1" fill="url(#g)" opacity=".55"/>
-  <circle r="5" cy="12" fill="#ffb21f"><animate attributeName="cx" values="100;1100;100" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;1;.4" dur="2.5s" repeatCount="indefinite"/></circle>
-  <path d="M600 2l8 10 -8 10 -8 -10z" fill="#38bdf8"><animateTransform attributeName="transform" type="rotate" values="0 600 12;360 600 12" dur="6s" repeatCount="indefinite"/></path>
+  <rect x="100" y="11" width="1000" height="2" rx="1" fill="url(#g)" opacity=".5"/>
+  <circle r="5" cy="12" fill="#3261ed"><animate attributeName="cx" values="100;1100;100" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;1;.4" dur="2.5s" repeatCount="indefinite"/></circle>
+  <rect x="592" y="4" width="16" height="16" rx="4" fill="#3261ed"><animateTransform attributeName="transform" type="rotate" values="45 600 12;405 600 12" dur="8s" repeatCount="indefinite"/></rect>
+  <rect x="596" y="8" width="8" height="8" rx="2" fill="#fff"><animateTransform attributeName="transform" type="rotate" values="45 600 12;405 600 12" dur="8s" repeatCount="indefinite"/></rect>
 </svg>
